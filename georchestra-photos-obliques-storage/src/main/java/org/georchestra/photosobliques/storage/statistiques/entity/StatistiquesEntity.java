@@ -53,9 +53,6 @@ public class StatistiquesEntity implements Serializable {
 	 @Column(name="when_")
 	 private LocalDateTime when;
 
-	 @Column(name="who")
-	 private String who;
-
 	 @Column(name="duration")
 	 private Long duration;
 

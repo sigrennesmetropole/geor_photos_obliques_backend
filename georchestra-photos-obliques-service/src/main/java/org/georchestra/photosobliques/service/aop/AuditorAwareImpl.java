@@ -3,12 +3,14 @@
  */
 package org.georchestra.photosobliques.service.aop;
 
+import java.util.Optional;
+
 import org.georchestra.photosobliques.service.helper.acl.ACLHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.stereotype.Component;
 
-import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 
 /**
  *
@@ -16,12 +18,12 @@ import java.util.Optional;
  *
  */
 @Component
+@RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class AuditorAwareImpl implements AuditorAware<String> {
 
 	private static final String DEFAULT_LOGIN = "anonymous";
 
-	@Autowired
-	private ACLHelper utilContextHelper;
+	private final ACLHelper utilContextHelper;
 
 	@Override
 	public Optional<String> getCurrentAuditor() {

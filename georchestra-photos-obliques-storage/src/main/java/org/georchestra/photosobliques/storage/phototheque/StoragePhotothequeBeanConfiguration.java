@@ -1,8 +1,11 @@
 package org.georchestra.photosobliques.storage.phototheque;
 
 
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.sql.DataSource;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -19,9 +22,8 @@ import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import javax.sql.DataSource;
-import java.util.HashMap;
-import java.util.Map;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 
 
 @EnableAspectJAutoProxy
@@ -40,7 +42,7 @@ public class StoragePhotothequeBeanConfiguration {
     @Value("${spring.phototheque.datasource.hibernate.format_sql:false}")
     private String hibernateFormatSql;
     
-    @Value("${spring.stats.datasource.hibernate.hbm2ddl.auto:none}")
+    @Value("${spring.phototheque.datasource.hibernate.hbm2ddl.auto:none}")
     private String hibernateHbm2ddlAuto;
 
     @Value("${spring.phototheque.datasource.hibernate.dialect:org.hibernate.dialect.PostgreSQLDialect}")

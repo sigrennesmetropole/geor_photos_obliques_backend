@@ -48,7 +48,7 @@ class PhotoObliqueServiceTest {
 
 
     @BeforeEach
-    public void setup() {
+    void setup() {
         PhotoObliqueEntity photoOblique1 = new PhotoObliqueEntity();
         photoOblique1.setId("Photo-0001");
         photoOblique1.setFile("Photo-0001.png");

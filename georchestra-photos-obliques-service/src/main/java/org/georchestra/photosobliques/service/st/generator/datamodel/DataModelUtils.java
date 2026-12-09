@@ -3,6 +3,12 @@ package org.georchestra.photosobliques.service.st.generator.datamodel;
 import freemarker.ext.beans.HashAdapter;
 import freemarker.template.SimpleHash;
 import freemarker.template.TemplateHashModel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -232,37 +238,52 @@ public final class DataModelUtils {
 			result = new StringBuilder();
 			String[] lines = input.split(NEW_LINE);
 			for (int i = 0; i < lines.length; i++) {
-				countLines = handleTruncateLine(result, lines[i], suspens, maxLines, lineLength, c, countLines, i);
+				countLines = handleTruncateLine(result, lines[i], suspens, ContextTruncate.builder().maxLines(maxLines)
+						.lineLength(lineLength).totalLine(c).countLines(countLines).index(i).build());
 			}
 		}
 		return result != null ? result.toString() : null;
 	}
 
-	private static int handleTruncateLine(StringBuilder result, String line, String suspens, int maxLines,
-			int lineLength, int totalLine, int countLines, int index) {
-		int currentCountLines = (int) Math.ceil(((double) line.length()) / ((double) lineLength));
-		if (countLines + currentCountLines > maxLines - 1) {
-			int trailingLines = maxLines - countLines;
-			if (countLines + trailingLines == totalLine) {
+	private static int handleTruncateLine(StringBuilder result, String line, String suspens,
+			ContextTruncate contextTruncate) {
+		int currentCountLines = (int) Math.ceil(((double) line.length()) / ((double) contextTruncate.lineLength));
+		if (contextTruncate.countLines + currentCountLines > contextTruncate.maxLines - 1) {
+			int trailingLines = contextTruncate.maxLines - contextTruncate.countLines;
+			if (contextTruncate.countLines + trailingLines == contextTruncate.totalLine) {
 				suspens = null;
 			}
-			int currentMaxLength = trailingLines * lineLength - (suspens != null ? suspens.length() : 0);
-			if (result.length() > 0) {
+			int currentMaxLength = trailingLines * contextTruncate.lineLength
+					- (suspens != null ? suspens.length() : 0);
+			if (!result.isEmpty()) {
 				result.append(NEW_LINE);
 			}
 			result.append(line.substring(0, Math.min(currentMaxLength, line.length())));
 			if (suspens != null) {
 				result.append(suspens);
 			}
-			countLines += trailingLines;
+			contextTruncate.countLines += trailingLines;
 		} else {
-			countLines += currentCountLines;
-			if (index > 0) {
+			contextTruncate.countLines += currentCountLines;
+			if (contextTruncate.index > 0) {
 				result.append(NEW_LINE);
 			}
 			result.append(line);
 		}
-		return countLines;
+		return contextTruncate.countLines;
+	}
+
+	@Getter
+	@Setter
+	@Builder
+	@NoArgsConstructor
+	@AllArgsConstructor
+	private static class ContextTruncate {
+		int maxLines;
+		int lineLength;
+		int totalLine;
+		int countLines;
+		int index;
 	}
 
 }

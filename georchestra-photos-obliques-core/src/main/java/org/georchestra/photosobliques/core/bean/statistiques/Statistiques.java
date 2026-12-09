@@ -21,8 +21,6 @@ public class Statistiques {
 
     private LocalDateTime when;
 
-    private String who;
-
     private Long duration;
 
     private StatistiquesData data;

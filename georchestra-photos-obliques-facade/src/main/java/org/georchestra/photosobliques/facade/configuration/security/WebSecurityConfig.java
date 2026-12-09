@@ -6,13 +6,10 @@ import java.util.List;
 import org.apache.commons.lang3.ArrayUtils;
 import org.georchestra.photosobliques.facade.configuration.BasicSecurityConstants;
 import org.georchestra.photosobliques.facade.configuration.filter.PreAuthenticationFilter;
-import org.georchestra.photosobliques.facade.configuration.filter.PreAuthenticationProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.config.Customizer;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -74,15 +71,6 @@ public class WebSecurityConfig {
 		final UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 		source.registerCorsConfiguration("/**", configuration);
 		return source;
-	}
-
-	protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-		auth.inMemoryAuthentication().withUser("admin").password("{noop}4dM1nApp!").roles("ADMIN");
-		auth.authenticationProvider(createPreAuthenticationProvider());
-	}
-
-	private AuthenticationProvider createPreAuthenticationProvider() {
-		return new PreAuthenticationProvider();
 	}
 
 	@Bean

@@ -5,7 +5,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.georchestra</groupId>
 	<artifactId>georchestra-photos-obliques-backend</artifactId>
-	<version>1.2.0</version>
+	<version>1.3.0</version>
 	<packaging>pom</packaging>
 	<name>georchestra-photos-obliques-backend</name>
 	<description>Plugin Georchestra Photos Obliques Backend</description>
@@ -20,7 +20,7 @@
 		<jdk.cible>17</jdk.cible>
 		<java.version>17</java.version>
 		<!-- Configuration librairies -->
-		<springframework.boot.version>3.4.3</springframework.boot.version>
+		<springframework.boot.version>3.4.4</springframework.boot.version>
 		<commons.io.version>2.19.0</commons.io.version>
 		<commons.collections4.version>4.5.0</commons.collections4.version>
 		<commons.lang3.version>3.17.0</commons.lang3.version>
@@ -28,20 +28,20 @@
 		<json.simple.version>1.1.1</json.simple.version>
 		<springfox.version>3.0.0</springfox.version>
 		<openapi.version>1.8.0</openapi.version>
-		<openapi-web.version>2.8.5</openapi-web.version>
+		<openapi-web.version>2.8.6</openapi-web.version>
 		<openapi.plugin.version>7.12.0</openapi.plugin.version>
-		<openapi.jackson.version>0.2.6</openapi.jackson.version>
+		<openapi.jackson.version>0.2.10</openapi.jackson.version>
 		<apache.directory.api.version>2.1.7</apache.directory.api.version>
 		<jsonwebtoken.version>0.12.6</jsonwebtoken.version>
 		<mapstruct.version>1.6.3</mapstruct.version>
 		<lombok.version>1.18.26</lombok.version>
-		<log4j2.version>2.24.3</log4j2.version>
+		<log4j2.version>2.25.4</log4j2.version>
 		<geotools.version>32.2</geotools.version>
 		<javamelody.version>2.4.0</javamelody.version>
 		<commons-cli.version>1.7.0</commons-cli.version>
 		<commons.text.version>1.13.1</commons.text.version>
 		<freemarker.version>2.3.34</freemarker.version>
-		<tika.version>3.1.0</tika.version>
+		<tika.version>3.3.0</tika.version>
 		<jackson-datatype-threetenbp.version>2.18.2</jackson-datatype-threetenbp.version>
 		<servlet-api.version>2.5</servlet-api.version>
 		<findbugs.version>3.0.2</findbugs.version>
@@ -56,20 +56,20 @@
 		<maven-surefire-plugin.version>3.5.3</maven-surefire-plugin.version>
 		<compiler.plugin.version>3.14.0</compiler.plugin.version>
 		<ant.plugin.version>3.1.0</ant.plugin.version>
-		<hibernate-spatial.version>6.6.12.Final</hibernate-spatial.version>
+		<hibernate-spatial.version>6.6.14.Final</hibernate-spatial.version>
 		<ehcache.version>3.10.8</ehcache.version>
 		<jaxb-api.version>2.3.1</jaxb-api.version>
 		<validation-api.version>2.0.1.Final</validation-api.version>
 		<javax.annotation-api.version>1.3.2</javax.annotation-api.version>
 		<jaxb-runtime.version>4.0.5</jaxb-runtime.version>
-		<jaxb-impl.version>4.0.5</jaxb-impl.version>
+		<jaxb-impl.version>4.0.7</jaxb-impl.version>
 		<swagger.version>2.2.29</swagger.version>
 		<graalvm.version>23.0.4</graalvm.version>
-		<httpclient5.version>5.4.2</httpclient5.version>
+		<httpclient5.version>5.4.4</httpclient5.version>
 		<!-- Configuration SONAR -->
 		<sonar.projectKey>${env.SONAR_KEY}${project.artifactId}</sonar.projectKey>
 		<sonar.projectName>${project.artifactId}</sonar.projectName>
-		<jacoco-maven-plugin.version>0.8.12</jacoco-maven-plugin.version>
+		<jacoco-maven-plugin.version>0.8.13</jacoco-maven-plugin.version>
 		<sonar.core.codeCoveragePlugin>jacoco</sonar.core.codeCoveragePlugin>
 		<sonar.coverage.exclusions>
 			**/*Entity.java,

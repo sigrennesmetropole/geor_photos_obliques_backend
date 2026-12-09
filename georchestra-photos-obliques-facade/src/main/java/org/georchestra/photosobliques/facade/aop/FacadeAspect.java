@@ -32,7 +32,7 @@ import java.util.*;
 @AllArgsConstructor
 public class FacadeAspect {
 
-	private static final List<Class<?>> ALLOWED_CLASSES = List.of(OwnersApiController.class, PhotosApiController.class,
+	private final List<Class<?>> allowedClasses = List.of(OwnersApiController.class, PhotosApiController.class,
 			ProvidersApiController.class, YearsApiController.class);
 
 	private final ACLHelper utilContextHelper;
@@ -70,7 +70,7 @@ public class FacadeAspect {
 			output = appServiceException;
 		}
 
-		storeAPIStatistics(pjp, output, authenticatedUser, System.currentTimeMillis() - startTimeMs);
+		storeAPIStatistics(pjp, output, System.currentTimeMillis() - startTimeMs);
 		if (output instanceof AppServiceException serviceException) {
 			throw serviceException;
 		}
@@ -78,10 +78,9 @@ public class FacadeAspect {
 	}
 
 
-	private void storeAPIStatistics(ProceedingJoinPoint pjp, Object object, User authenticatedUser, Long serviceDuration) {
+	private void storeAPIStatistics(ProceedingJoinPoint pjp, Object object, Long serviceDuration) {
 
 		Statistiques statistiques = new Statistiques();
-		statistiques.setWho(authenticatedUser != null ? authenticatedUser.getLogin() : "ANONYMOUS");
 		statistiques.setWhen(LocalDateTime.now());
 		statistiques.setDuration(serviceDuration);
 
@@ -89,7 +88,7 @@ public class FacadeAspect {
 		Object target = pjp.getTarget();
 		MethodSignature signature = (MethodSignature) pjp.getSignature();
 
-		if (ALLOWED_CLASSES.contains(target.getClass())) {
+		if (allowedClasses.contains(target.getClass())) {
 
 			//extraction des paramètres et du path
 			Method method = findMethod(target, signature.getName());
@@ -162,8 +161,9 @@ public class FacadeAspect {
 	}
 
 	private String mapParameters(List<String> parameters, Object[] args) {
-		StringBuilder stringBuilder = new StringBuilder();
-		for (int i = 0; i < parameters.size(); i++) {
+		StringBuilder stringBuilder = new StringBuilder(255);
+		int size = parameters.size();
+		for (int i = 0; i <size; i++) {
 			stringBuilder.append(parameters.get(i))
 					.append("=")
 					.append((args[i] != null) ? args[i] : "null");

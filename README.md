@@ -58,6 +58,8 @@ Vérifiez que le fichier *[create.sql](resources/bdd/statistiques/create.sql)* q
 Le script *[initialisation.sql](resources/bdd/statistiques/initialisation.sql)* permet de créer la table *statistiques* 
 dans le schéma précédemment créé.
 
+Pour mettre à jour une installation existante, suivre les [étapes de migration de version](Migration.md).
+
 ## II Configuration de l'application
 
 Un template complet de fichier de propriétés est présent dans le dossier **[docker/photos-obliques.properties](docker/photos-obliques.properties)**.
@@ -102,37 +104,85 @@ Les propriétés suivantes permettent de configurer l'application Photos-Oblique
 
 ### II.3 Configuration du certificat
 
-Un script est lancé au déploiement de l'image docker de l'application qui ajoute un certificat donné au keystore.
+Un script est lancé au déploiement de l'image docker de l'application afin de permettre d'ajouter un ou des certificats dans un ou des keystores.  
 
-Afin d'ajouter le bon certificat au bon keystore, il est nécessaire de remplir les informations adéquates dans le fichier *photos-obliques.properties* :
+**Pour ajouter un seul certificat**
+
+Afin d'ajouter le bon certificat au bon keystore, il est nécessaire de remplir les informations adéquates dans le fichier `properties` de l'application :
 
 ```yaml
 # dossier contenant le certificat
-server.trustcert.keystore.path=<chemin du certificat>
+server.trustcert.keystore.path=
 # filename du certificat
-server.trustcert.keystore.cert=<nom du fichier contenant le certificat>
+server.trustcert.keystore.cert=
 # nom de l'alias du certificat à insérer dans le keystore
-server.trustcert.keystore.alias=<alias du certificat>
+server.trustcert.keystore.alias=
 # chemin absolu du keystore dans le container docker
-server.trustcert.keystore.store=<chemin absolu du keystore dans le container docker>
+server.trustcert.keystore.store=
 # mot de passe du keystore
-server.trustcert.keystore.password=<mot de passe du keystore>
+server.trustcert.keystore.password=
 ```
 
-**Exemple :**
+Par exemple :
 
-```properties
+```
 server.trustcert.keystore.path=/etc/georchestra/
 server.trustcert.keystore.cert=photobliques.crt
 server.trustcert.keystore.alias=certificat-photobliques
-server.trustcert.keystore.store=/opt/java/openjdk/lib/security/cacerts
+server.trustcert.keystore.store=/usr/local/openjdk-11/lib/security/cacerts
 server.trustcert.keystore.password=changeit
 ```
 
 **Remarques :**
 
-- Les propriétés *server.trustcert.keystore.path* et *server.trustcert.keystore.store* doivent désigner un répertoire. Dans le cadre d'une installation dockerisée, le répertoire doit être visible depuis le container (sous forme d'un volume par exemple ou d'un répertoire dans un des volumes déjà monté).
 - Si les variables ne sont pas remplies, le certificat n'est pas ajouté au keystore et l'application démarre normalement.
+- Les propriétés *server.trustcert.keystore.path* et *server.trustcert.keystore.store* doivent désigner un répertoire. Dans le cadre d'une installation dockerisée, le répertoire doit être visible depuis le container (sous forme d'un volume par exemple ou d'un répertoire dans un des volumes déjà monté).
+
+**Pour ajouter plusieurs certificats**
+
+Afin d'ajouter le bon certificat au bon keystore, il est nécessaire de remplir les informations adéquates dans le fichier `properties` de l'application :
+
+```yaml
+# propriété indiquant la liste des certificats à installer
+server.trustcert.keystore.items=<item>,<item i>,<item n>
+# pour chaque items lister ci-dessus le groupe des propriétés suivantes :
+# dossier contenant le certificat pour l'item <item i>
+server.trustcert.keystore.<item i>.path=
+# filename du certificat pour l'item <item i>
+server.trustcert.keystore.<item i>.cert=
+# nom de l'alias du certificat à insérer dans le keystore pour l'item <item i>
+server.trustcert.keystore.<item i>.alias=
+# chemin absolu du keystore dans le container docker pour l'item <item i>
+server.trustcert.keystore.<item i>.store=
+# mot de passe du keystore pour l'item <item i>
+server.trustcert.keystore.<item i>.password=
+```
+
+Par exemple :
+
+```
+server.trustcert.keystore.items=k8s,geo
+
+server.trustcert.keystore.k8s.path=/etc/georchestra/
+server.trustcert.keystore.k8s.cert=photobliques.crt
+server.trustcert.keystore.k8s.alias=certificat-photobliques-k8s
+server.trustcert.keystore.k8s.store=/usr/local/openjdk-11/lib/security/cacerts
+server.trustcert.keystore.k8s.password=changeit
+
+server.trustcert.keystore.geo.path=/etc/georchestra/
+server.trustcert.keystore.geo.cert=photobliques.crt
+server.trustcert.keystore.geo.alias=certificat-photobliques-geo
+server.trustcert.keystore.geo.store=/usr/local/openjdk-11/lib/security/cacerts
+server.trustcert.keystore.geo.password=changeit
+```
+
+**Remarques :**
+
+- Si pour un groupe (exemple : <item i>) de propriétés, il manque une propriété, le groupe est ignoré.
+- Les propriétés *server.trustcert.keystore.<item>.path* et *server.trustcert.keystore.<item>.store* doivent désigner un répertoire. Dans le cadre d'une installation dockerisée, le répertoire doit être visible depuis le container (sous forme d'un volume par exemple ou d'un répertoire dans un des volumes déjà monté).
+
+
+
 
 ## III Démarrage du service
 
